@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A live UK creator and social media trend dashboard for Strange Thoughts.">
+  <title>Strange Signals — Creator Trend Dashboard</title>
+  <style>
+    :root{
+      --ink:#15131a;--muted:#706b78;--paper:#f4f2f6;--card:#fff;
+      --line:#e5e0e8;--purple:#55217a;--purple2:#7d45a4;--lime:#dafe43;
+      --soft:#f7f1fb;--green:#2f7a48;--shadow:0 10px 28px rgba(35,18,45,.07)
+    }
+    *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:inherit}button,input,select{font:inherit}.wrap{max-width:1240px;margin:auto;padding:24px}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+    .brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;
+      display:grid;place-items:center;background:var(--purple);color:#fff;font-weight:900}
+    h1{font-size:19px;margin:0}.sub{font-size:12px;color:var(--muted);margin-top:3px}
+    .updated{font-size:12px;color:var(--muted);text-align:right}
+    .hero{background:var(--ink);color:#fff;border-radius:24px;padding:30px;
+      display:grid;grid-template-columns:1.35fr .65fr;gap:24px;box-shadow:var(--shadow)}
+    .live{display:inline-flex;align-items:center;gap:8px;background:rgba(218,254,67,.12);
+      color:var(--lime);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 5px rgba(218,254,67,.12)}
+    .eyebrow{margin-top:22px;font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--lime);font-weight:900}
+    .hero h2{font-size:clamp(32px,5vw,58px);line-height:.98;letter-spacing:-.05em;margin:10px 0 16px;max-width:780px}
+    .hero p{color:#cfcbd3;line-height:1.55;margin:0;max-width:730px}
+    .metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+    .metric{border:1px solid #38333d;background:#242129;border-radius:18px;padding:17px}
+    .metric strong{display:block;font-size:30px;letter-spacing:-.04em}.metric span{font-size:11px;color:#bdb7c3}
+    .controls{margin:20px 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;
+      display:grid;grid-template-columns:2fr repeat(3,1fr) auto;gap:11px;align-items:end}
+    .field label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:900;color:var(--muted);margin-bottom:6px}
+    input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink)}
+    .btn{padding:12px 14px;border:0;border-radius:11px;background:var(--purple);color:#fff;font-weight:850;cursor:pointer}
+    .btn:hover{background:var(--purple2)}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:21px}
+    .head{display:flex;align-items:end;justify-content:space-between;margin-bottom:11px;gap:16px}
+    .head h3{font-size:18px;margin:0}.head p{font-size:11px;color:var(--muted);margin:0}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;
+      box-shadow:0 4px 15px rgba(30,20,35,.035);display:flex;flex-direction:column;min-height:355px}
+    .card:hover{border-color:#ccb6da}.cardtop{display:flex;justify-content:space-between;gap:10px}
+    .pills{display:flex;gap:6px;flex-wrap:wrap}.pill{font-size:10px;padding:5px 8px;border-radius:999px;background:var(--soft);color:var(--purple);font-weight:850}
+    .pill.now{background:#eff8dd;color:#3d5a00}.score{font-size:24px;font-weight:900}.score small{display:block;font-size:9px;color:var(--muted);text-transform:uppercase}
+    .bar{height:7px;border-radius:999px;background:#efecf0;overflow:hidden;margin:10px 0 14px}.bar i{display:block;height:100%;background:var(--purple)}
+    .card h4{font-size:20px;line-height:1.15;letter-spacing:-.025em;margin:0 0 9px}
+    .summary{font-size:13px;color:#514b57;line-height:1.5;margin:0 0 12px}.why{font-size:13px;line-height:1.45;background:var(--soft);
+      border-left:3px solid var(--purple);border-radius:0 10px 10px 0;padding:10px 11px}
+    .idea{font-size:13px;line-height:1.45;margin:12px 0}.actions{display:flex;gap:7px;margin-top:auto;padding-top:12px}
+    .actions button,.actions a{flex:1;text-align:center;padding:9px 7px;border:1px solid var(--line);border-radius:10px;background:#fff;
+      text-decoration:none;font-size:11px;font-weight:850;cursor:pointer}.actions .primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .source{font-size:10px;color:var(--muted);border-top:1px solid var(--line);padding-top:9px;margin-top:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    aside{display:flex;flex-direction:column;gap:14px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px}
+    .panel h3{font-size:16px;margin:0 0 11px}.queueitem{padding:10px 0;border-top:1px solid var(--line)}.queueitem:first-child{border-top:0}
+    .queueitem strong{display:block;font-size:12px;line-height:1.35}.queueitem span,.empty{font-size:11px;color:var(--muted)}
+    .source-stack{display:grid;gap:8px}.source-link{display:flex;justify-content:space-between;gap:10px;padding:10px;border:1px solid var(--line);border-radius:11px;text-decoration:none}
+    .source-link strong{font-size:12px}.source-link span{font-size:10px;color:var(--muted)}.note{background:var(--lime);border-radius:18px;padding:17px}
+    .note h3{font-size:15px;margin:0 0 7px}.note p{font-size:12px;line-height:1.45;margin:0}.loading{grid-column:1/-1;background:#fff;border:1px dashed var(--line);
+      border-radius:18px;padding:40px;text-align:center;color:var(--muted)}.footer{text-align:center;font-size:10px;color:var(--muted);padding:24px 0 4px}
+    .toast{position:fixed;right:18px;bottom:18px;background:var(--ink);color:#fff;padding:12px 15px;border-radius:11px;font-size:12px;opacity:0;pointer-events:none;transition:.2s}
+    .toast.show{opacity:1}
+    @media(max-width:980px){.hero{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr}.note{grid-column:1/-1}}
+    @media(max-width:680px){.wrap{padding:13px}.hero{padding:21px;border-radius:18px}.controls{grid-template-columns:1fr}.grid{grid-template-columns:1fr}aside{display:flex}.updated{max-width:130px}.card{min-height:auto}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header class="nav">
+    <div class="brand"><div class="logo">ST</div><div><h1>Strange Signals</h1><div class="sub">Creator intelligence dashboard</div></div></div>
+    <div class="updated" id="updated">Loading feed…</div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="live"><span class="dot"></span> Automated public-data scan</div>
+      <div class="eyebrow">UK creators and brands</div>
+      <h2>Know what matters before everyone posts about it.</h2>
+      <p>A daily signal feed that converts public search surges and platform updates into content opportunities for the Strange Thoughts influencer account.</p>
+    </div>
+    <div class="metrics">
+      <div class="metric"><strong id="count">—</strong><span>signals tracked</span></div>
+      <div class="metric"><strong id="now">—</strong><span>post-now ideas</span></div>
+      <div class="metric"><strong id="average">—</strong><span>average score</span></div>
+      <div class="metric"><strong id="sources">—</strong><span>active sources</span></div>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="field"><label for="search">Search signals</label><input id="search" type="search" placeholder="Search topic, platform or hook"></div>
+    <div class="field"><label for="platform">Platform</label><select id="platform"><option>All</option></select></div>
+    <div class="field"><label for="stage">Timing</label><select id="stage"><option>All</option><option>Post now</option><option>This week</option><option>Watch</option></select></div>
+    <div class="field"><label for="category">Type</label><select id="category"><option>All</option></select></div>
+    <button id="refresh" class="btn">Refresh data</button>
+  </section>
+
+  <div class="layout">
+    <section>
+      <div class="head"><div><h3>Signal feed</h3><p id="results">Loading…</p></div><p>Scores are editorial estimates, not platform metrics.</p></div>
+      <div class="grid" id="grid"><div class="loading">Collecting the latest signals…</div></div>
+    </section>
+    <aside>
+      <section class="panel"><h3>Intern content queue</h3><div id="queue"><p class="empty">Save a signal to build the week’s post queue.</p></div></section>
+      <section class="panel"><h3>Live source stack</h3><div class="source-stack">
+        <a class="source-link" href="https://trends.google.com/trending?geo=GB" target="_blank" rel="noreferrer"><div><strong>Google Trends UK</strong><br><span>Search surges</span></div><b>↗</b></a>
+        <a class="source-link" href="https://newsroom.tiktok.com/en-gb/" target="_blank" rel="noreferrer"><div><strong>TikTok Newsroom</strong><br><span>Product and culture updates</span></div><b>↗</b></a>
+        <a class="source-link" href="https://about.fb.com/news/category/technologies/instagram/" target="_blank" rel="noreferrer"><div><strong>Meta / Instagram</strong><br><span>Creator releases</span></div><b>↗</b></a>
+        <a class="source-link" href="https://blog.youtube/" target="_blank" rel="noreferrer"><div><strong>YouTube Blog</strong><br><span>Creator and Shorts news</span></div><b>↗</b></a>
+      </div></section>
+      <section class="note"><h3>Editorial rule</h3><p>Do not repeat a trend because it is popular. Publish only when Strange Thoughts can add a useful creator action, strategic lesson or brand implication.</p></section>
+    </aside>
+  </div>
+  <footer class="footer">Updated automatically from public RSS and news sources. Human review is required before publication.</footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const state={items:[],query:"",platform:"All",stage:"All",category:"All",saved:new Set(JSON.parse(localStorage.getItem("ssQueue")||"[]"))};
+const $=s=>document.querySelector(s);
+const escapeHtml=v=>String(v??"").replace(/[&<>'"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c]));
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),1700)}
+function formatDate(v){try{return new Intl.DateTimeFormat("en-GB",{dateStyle:"medium",timeStyle:"short",timeZone:"Europe/London"}).format(new Date(v))}catch{return v}}
+function addOptions(id,values){const e=$(id);[...new Set(values)].sort().forEach(v=>{const o=document.createElement("option");o.textContent=v;e.appendChild(o)})}
+function filtered(){const q=state.query.toLowerCase();return state.items.filter(x=>(state.platform==="All"||x.platform===state.platform)&&(state.stage==="All"||x.stage===state.stage)&&(state.category==="All"||x.category===state.category)&&(!q||JSON.stringify(x).toLowerCase().includes(q))).sort((a,b)=>b.score-a.score)}
+function brief(x){return `${x.suggested_post}\n\nHOOK\n${x.hook||x.title}\n\nWHY IT MATTERS\n${x.why_it_matters}\n\nSTRUCTURE\n1. Explain the signal.\n2. Translate it into a creator or brand implication.\n3. Give three practical actions.\n4. End with a question.\n\nSOURCE\n${x.source_name}: ${x.source_url}`}
+async function copyBrief(id){const x=state.items.find(i=>i.id===id);try{await navigator.clipboard.writeText(brief(x));toast("Post brief copied")}catch{toast("Copy blocked by browser")}}
+function toggle(id){state.saved.has(id)?state.saved.delete(id):state.saved.add(id);localStorage.setItem("ssQueue",JSON.stringify([...state.saved]));render()}
+function card(x){return `<article class="card"><div class="cardtop"><div class="pills"><span class="pill">${escapeHtml(x.platform)}</span><span class="pill now">${escapeHtml(x.stage)}</span></div><div class="score"><small>Score</small>${x.score}</div></div><div class="bar"><i style="width:${x.score}%"></i></div><h4>${escapeHtml(x.title)}</h4><p class="summary">${escapeHtml(x.summary)}</p><div class="why"><strong>Why it matters:</strong> ${escapeHtml(x.why_it_matters)}</div><p class="idea"><strong>Suggested post:</strong> ${escapeHtml(x.suggested_post)}</p><div class="actions"><button class="primary copy" data-id="${escapeHtml(x.id)}">Copy brief</button><button class="save" data-id="${escapeHtml(x.id)}">${state.saved.has(x.id)?"Remove":"Queue"}</button><a href="${escapeHtml(x.source_url)}" target="_blank" rel="noreferrer">Source ↗</a></div><div class="source">${escapeHtml(x.source_name)} · ${escapeHtml(x.published_label||"Current")}</div></article>`}
+function renderQueue(){const arr=state.items.filter(x=>state.saved.has(x.id)).sort((a,b)=>b.score-a.score);$("#queue").innerHTML=arr.length?arr.map(x=>`<div class="queueitem"><strong>${escapeHtml(x.title)}</strong><span>${escapeHtml(x.platform)} · ${x.score}/100</span></div>`).join(""):'<p class="empty">Save a signal to build the week’s post queue.</p>'}
+function render(){const arr=filtered();$("#results").textContent=`${arr.length} signal${arr.length===1?"":"s"} shown`;$("#grid").innerHTML=arr.length?arr.map(card).join(""):'<div class="loading">No signals match these filters.</div>';document.querySelectorAll(".copy").forEach(b=>b.onclick=()=>copyBrief(b.dataset.id));document.querySelectorAll(".save").forEach(b=>b.onclick=()=>toggle(b.dataset.id));renderQueue()}
+async function load(){try{const r=await fetch(`data.json?v=${Date.now()}`);if(!r.ok)throw Error();const d=await r.json();state.items=d.signals||[];$("#updated").textContent=`Last refreshed ${formatDate(d.generated_at)}`;$("#count").textContent=state.items.length;$("#now").textContent=state.items.filter(x=>x.stage==="Post now").length;$("#average").textContent=state.items.length?Math.round(state.items.reduce((a,x)=>a+x.score,0)/state.items.length):0;$("#sources").textContent=new Set(state.items.map(x=>x.source_name)).size;addOptions("#platform",state.items.map(x=>x.platform));addOptions("#category",state.items.map(x=>x.category));render()}catch{$("#grid").innerHTML='<div class="loading">The feed could not load. Check that data.json is in the repository root.</div>';$("#updated").textContent="Feed unavailable"}}
+$("#search").oninput=e=>{state.query=e.target.value;render()};$("#platform").onchange=e=>{state.platform=e.target.value;render()};$("#stage").onchange=e=>{state.stage=e.target.value;render()};$("#category").onchange=e=>{state.category=e.target.value;render()};$("#refresh").onclick=()=>{toast("Refreshing");load()};load();
+</script>
+</body>
+</html>

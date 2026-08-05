@@ -1,0 +1,50 @@
+{
+  "generated_at": "2026-08-05T16:00:00Z",
+  "signals": [
+    {
+      "id": "starter-youtube-trends",
+      "platform": "YouTube",
+      "category": "Platform update",
+      "stage": "This week",
+      "score": 88,
+      "title": "YouTube is putting trend discovery inside the Shorts feed",
+      "summary": "YouTube\u2019s creator update guidance says creators can pause in the Shorts feed and tap Trends to find personalised trending audio and inspiration.",
+      "why_it_matters": "Trend discovery is moving closer to creation, reducing the value of copying generic external trend lists.",
+      "suggested_post": "Carousel: How to use YouTube\u2019s Trends tab without making the same Short as everyone else.",
+      "hook": "The trend tool is useful. Your interpretation is still the advantage.",
+      "source_name": "YouTube Creator Updates",
+      "source_url": "https://support.google.com/youtube/answer/9072033?hl=en-GB",
+      "published_label": "Current guidance"
+    },
+    {
+      "id": "starter-youtube-places",
+      "platform": "YouTube",
+      "category": "Discovery",
+      "stage": "This week",
+      "score": 84,
+      "title": "Location metadata is becoming a creator discovery tool",
+      "summary": "YouTube says featured places in Shorts can use creator-tagged and automatically identified locations to highlight places in a Short.",
+      "why_it_matters": "Local creators and location-based brands should treat place tagging as distribution metadata, not an afterthought.",
+      "suggested_post": "Reel: Three ways local creators can make location part of the content strategy.",
+      "hook": "Your location tag may become part of the recommendation engine.",
+      "source_name": "YouTube Creator Updates",
+      "source_url": "https://support.google.com/youtube/answer/9072033?hl=en-GB",
+      "published_label": "Current guidance"
+    },
+    {
+      "id": "starter-tiktok-local",
+      "platform": "TikTok",
+      "category": "Discovery",
+      "stage": "Watch",
+      "score": 82,
+      "title": "TikTok is strengthening local discovery",
+      "summary": "TikTok\u2019s Local Feed is designed to help people discover nearby content, creators and activity.",
+      "why_it_matters": "Local relevance may become a stronger growth route for smaller creators and regional brands.",
+      "suggested_post": "Carousel: The local creator advantage \u2014 five formats national accounts cannot fake.",
+      "hook": "Smaller geography can create stronger relevance.",
+      "source_name": "TikTok Newsroom",
+      "source_url": "https://newsroom.tiktok.com/introducing-the-local-feed?lang=en",
+      "published_label": "Official announcement"
+    }
+  ]
+}
